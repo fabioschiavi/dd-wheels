@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0d">
+<meta property="og:title" content="DD Wheels Barmstedt">
+<meta property="og:description" content="Felgenaufbereitung, CNC-Glanzdrehen und Lackierung in Barmstedt.">
+<title>DD Wheels Barmstedt</title>
+<meta name="description" content="Felgenaufbereitung, CNC-Glanzdrehen und Lackierung in Barmstedt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* v3. One idea leads the page: light on metal.
+   1 Licht: the hero is dark until a lamp (cursor, finger, or an idle drift) lights it up.
+   2 Werkstatt: a pinned walk through the workshop, one station per screen, with a glass card and "next" buttons.
+   3 Anatomie: one real two-piece RH wheel, annotated part by part on a cream page.
+   4 Angebot: the finished car, then the quote form with photo upload. */
+:root{
+  --ink:#0d0c0b;
+  --ink-2:#161412;
+  --line:#2c2724;
+  --chrome:#ece8e2;
+  --muted:#a59c93;
+  --oxide:#d2482c;
+  --oxide-ink:#fff6f2;
+  --cream:#f2ebdf;
+  --cream-ink:#1b1511;
+  --cream-muted:#6d6158;
+  --ok:#7fbf8a;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"Instrument Serif",Georgia,serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gut-l:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --wrap:1200px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--chrome);font-family:var(--f-body);font-size:16px;line-height:1.55;margin:0;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+html[lang="en"] .l-de,html:not([lang="en"]) .l-en{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:0 1.3em;border-radius:999px;font:600 .98rem/1 var(--f-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .15s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--oxide);color:var(--oxide-ink)}
+.btn-primary:hover{background:#e0553a}
+.btn-glass{background:rgba(18,16,14,.42);color:var(--chrome);border-color:rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-glass:hover{background:rgba(18,16,14,.6)}
+
+/* header: separate glass pills */
+.top{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 12px);left:var(--gut-l);right:var(--gut-r);display:flex;align-items:center;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{display:flex;align-items:center;height:44px;border-radius:999px;background:rgba(14,12,11,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.logo{padding:0 14px 0 10px;text-decoration:none}
+.logo img{height:30px;width:auto}
+.nav{display:none;gap:2px;padding:0 6px;margin-left:auto}
+.nav a{font-size:.86rem;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px;color:#d8d1c9}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang{margin-left:auto;padding:4px;gap:2px}
+.lang button{font:500 .72rem/1 var(--f-mono);letter-spacing:.08em;color:var(--muted);background:none;border:0;height:34px;min-width:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--chrome);color:var(--ink)}
+.top .btn{min-height:44px;padding:0 1.05em;font-size:.9rem}
+@media (min-width:980px){.nav{display:flex}.lang{margin-left:0}}
+
+/* chapter rail (desktop) */
+.rail{display:none}
+@media (min-width:1100px){
+  .rail{display:flex;position:fixed;z-index:40;left:22px;top:50%;transform:translateY(-50%);flex-direction:column;gap:14px;mix-blend-mode:difference;color:#fff;margin:0;padding:0;list-style:none}
+  .rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 .68rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+  .rail a::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+  .rail a>span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ease)}
+  .rail a.on{opacity:1}
+  .rail a.on::before{width:34px}
+  .rail a.on>span{max-width:120px}
+}
+
+/* ===== 1 LICHT ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;--x:50%;--y:62%;--r:260px;touch-action:pan-y}
+.h-media,.h-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media (max-width:699px){.h-media img{object-position:42% 50%}}
+.h-dim{position:absolute;inset:0;background:rgba(8,7,6,.5);backdrop-filter:grayscale(1) brightness(.5) contrast(.92) blur(1.5px);-webkit-backdrop-filter:grayscale(1) brightness(.5) contrast(.92) blur(1.5px);
+  -webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent calc(var(--r) * .38),#000 var(--r));
+          mask-image:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent calc(var(--r) * .38),#000 var(--r))}
+.h-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--x) var(--y),rgba(255,222,186,.2),rgba(255,222,186,0) calc(var(--r) * .8))}
+.h-dof{position:absolute;left:0;right:0;height:30%;pointer-events:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.h-dof.t{top:0;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.h-dof.b{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.h-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))}
+.h-copy{position:absolute;left:0;right:0;top:17%;z-index:2;text-align:center;display:grid;justify-items:center;gap:16px;padding:0 var(--gut-r) 0 var(--gut-l);pointer-events:none}
+.h-copy>*{pointer-events:auto}
+.hero h1{font-family:var(--f-display);font-weight:700;letter-spacing:-.005em;line-height:.86;font-size:clamp(3.4rem,14vw,9.6rem);margin:0;color:#f4f0ea;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.hero h1 .ln{display:block}
+.h-sub{font-size:.95rem;line-height:1.45;color:#e2dbd2;max-width:30ch}
+.h-go{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;text-decoration:none;color:#fff;transition:background .2s,transform .3s var(--ease)}
+.h-go:hover{background:rgba(255,255,255,.12);transform:translateY(3px)}
+.h-go svg{width:18px;height:18px}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 13px 7px 11px;border-radius:999px;background:rgba(12,10,9,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 .7rem/1 var(--f-mono);letter-spacing:.06em;color:#e6ddd4}
+.status[hidden]{display:none}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.status.open i{background:var(--ok);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(127,191,138,.6)}80%,100%{box-shadow:0 0 0 9px rgba(127,191,138,0)}}
+.h-spec{position:absolute;z-index:2;left:var(--gut-l);right:var(--gut-r);bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:14px 16px;border-radius:14px;background:rgba(12,10,9,.42);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.8rem;line-height:1.3}
+.h-spec div{min-width:0}
+.h-spec dt{font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#b9afa5;margin-bottom:4px}
+.h-spec dd{margin:0;color:#f1ece6}
+.h-hint{display:none}
+@media (min-width:900px){
+  .h-copy{top:28%}
+  .h-sub{font-size:1.05rem}
+  .h-spec{left:auto;bottom:auto;top:84px;right:max(var(--gut-r),28px);width:300px;grid-template-columns:auto 1fr;gap:7px 16px}
+  .h-spec div{display:contents}
+  .h-spec dt{margin:0;padding-top:3px}
+  .h-hint{display:flex;position:absolute;z-index:2;right:max(var(--gut-r),28px);bottom:26px;gap:18px;font:500 .66rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#cfc6bc}
+}
+
+/* ===== 2 WERKSTATT ===== */
+.tour{position:relative;background:#000}
+.tour-track{position:relative}
+.tour-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.js .tour-track{height:calc(var(--n) * 100vh + 50vh);height:calc(var(--n) * 100svh + 50svh)}
+.js .tour-pin{position:sticky;top:0}
+.st{position:absolute;inset:0;overflow:hidden;background:#000}
+.st-media{position:absolute;inset:-6%;will-change:transform}
+.st-media>img,.st-media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-media>video{opacity:0;transition:opacity .6s var(--ease)}
+.st.ok .st-media>video{opacity:1}
+.st::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 46%,rgba(0,0,0,.8))}
+.st-word{position:absolute;z-index:1;top:12%;left:0;white-space:nowrap;font:800 clamp(7rem,34vw,26rem)/.8 var(--f-display);text-transform:uppercase;letter-spacing:-.01em;color:#f2ede6;opacity:.94;will-change:transform;pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.25)}
+.wall{position:absolute;inset:-30% -20%;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;transform:perspective(1200px) rotateX(46deg) rotateZ(-14deg);transform-origin:50% 60%}
+.wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+@media (max-width:699px){.wall{grid-template-columns:repeat(4,1fr);inset:-20% -60%}}
+.tour-head{position:absolute;z-index:3;left:var(--gut-l);right:var(--gut-r);top:calc(env(safe-area-inset-top,0px) + 70px);display:flex;justify-content:space-between;align-items:center;color:#e9e2da}
+.tour-head b{font-weight:500;color:#fff}
+@media (min-width:1100px){.tour-head{left:max(var(--gut-l),140px)}}
+.tcards{position:absolute;z-index:3;left:var(--gut-l);right:var(--gut-r);bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.tcards{right:auto;width:440px;bottom:34px;left:max(var(--gut-l),140px)}}
+.tcard{display:grid;gap:10px;padding:18px 18px 16px;border-radius:18px;background:rgba(16,14,12,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.js .tcard{position:absolute;left:0;right:0;bottom:22px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s ease,transform .5s var(--ease),visibility 0s .35s}
+.js .tcard.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .08s,transform .6s var(--ease) .08s,visibility 0s}
+.tcard .k{color:#c7bdb3}
+.tcard h3{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font:700 clamp(1.7rem,6.4vw,2.3rem)/1 var(--f-display);color:#fff}
+.tcard h3 small{font:500 .66rem/1 var(--f-mono);letter-spacing:.08em;color:#d8cfc6;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);text-transform:uppercase}
+.tcard p{font-size:.92rem;line-height:1.5;color:#e0d8cf}
+.tcard .acts{display:flex;gap:8px;margin-top:4px}
+.tcard .acts .btn{min-height:42px;font-size:.86rem;padding:0 1em}
+.tcard .acts .back{width:42px;padding:0;flex:none}
+.tbar{position:absolute;left:4px;right:4px;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tbar span{height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:#fff}
+
+/* ===== 3 ANATOMIE ===== */
+.ana{background:var(--cream);color:var(--cream-ink);padding:96px 0 0;position:relative;color-scheme:light}
+.ana-head{text-align:center;display:grid;gap:14px;justify-items:center}
+.ana-head .mono{color:var(--cream-muted)}
+.ana h2,.cta h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(2.9rem,10vw,6.4rem);line-height:.92;letter-spacing:-.01em;margin:0}
+.ana h2 em,.cta h2 em{font-style:italic;color:var(--oxide)}
+.ana-head p{max-width:46ch;color:var(--cream-muted)}
+.ana-stage{position:relative;margin:44px auto 0;max-width:1000px;padding:0 var(--gut-r) 0 var(--gut-l)}
+.ana-fig{position:relative;margin:0 auto;width:min(100%,360px);aspect-ratio:612/821;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(40,25,15,.55),0 8px 20px -10px rgba(40,25,15,.4)}
+.ana-fig img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
+.ana-stage.go .ana-fig img{transform:none}
+@media (min-width:900px){.ana-fig{width:400px}}
+.ana-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mix-blend-mode:difference}
+.ana-svg path{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease)}
+.ana-svg circle{fill:#fff;opacity:0;transition:opacity .3s}
+.ana-stage.go .ana-svg path{stroke-dashoffset:0}
+.ana-stage.go .ana-svg circle{opacity:1}
+.lab{position:absolute;top:0;left:0;width:200px;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .7s var(--ease)}
+.ana-stage.go .lab{opacity:1;transform:none}
+.lab b{display:block;font:italic 400 1.75rem/1 var(--f-serif);color:var(--cream-ink)}
+.lab span{display:block;margin-top:5px;font-size:.82rem;line-height:1.35;color:var(--cream-muted)}
+.lab.l{text-align:right}
+.lab.in{width:auto;max-width:150px;padding:8px 11px;border-radius:12px;background:rgba(242,235,223,.93);box-shadow:0 6px 20px -8px rgba(0,0,0,.45);text-align:left}
+.lab.in b{font-size:1.3rem}
+.lab.in span{font-size:.72rem}
+.also{margin:56px auto 0;max-width:860px;text-align:center;display:grid;gap:12px;justify-items:center;padding:0 var(--gut-r) 0 var(--gut-l)}
+.also .mono{color:var(--cream-muted)}
+.also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.also li{padding:8px 14px;border-radius:999px;border:1px solid rgba(27,21,17,.18);font-size:.9rem}
+.voices{padding:84px 0 96px}
+.voices>.mono{display:block;text-align:center;color:var(--cream-muted);margin-bottom:28px}
+.vlist{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut-r) 6px var(--gut-l);scrollbar-width:none}
+.vlist::-webkit-scrollbar{display:none}
+.vq{scroll-snap-align:center;margin:0;padding:26px 22px;border-radius:18px;background:#fbf7f0;border:1px solid rgba(27,21,17,.08);display:grid;gap:18px;align-content:space-between}
+.vq p{font:400 1.32rem/1.25 var(--f-serif);color:var(--cream-ink)}
+.vq figcaption{font-size:.86rem;color:var(--cream-muted)}
+.vq figcaption b{color:var(--cream-ink);font-weight:600}
+@media (min-width:900px){.vlist{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);max-width:var(--wrap);margin:0 auto;overflow:visible}}
+.vdots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.vdots i{width:6px;height:6px;border-radius:3px;background:rgba(27,21,17,.2);transition:background .2s,width .3s var(--ease)}
+.vdots i.on{background:var(--cream-ink);width:18px}
+@media (min-width:900px){.vdots{display:none}}
+
+/* ===== 4 ANGEBOT ===== */
+.cta{padding:96px 0 40px;text-align:center}
+.cta .mono{color:var(--muted)}
+.cta-head{display:grid;gap:14px;justify-items:center}
+.cta-head p{color:#cfc6bc;max-width:42ch}
+.cta-fig{margin:40px auto 0;max-width:1100px;padding:0 var(--gut-r) 0 var(--gut-l)}
+.cta-fig>div{border-radius:22px;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.cta-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:52% 60%}
+@media (max-width:699px){.cta-fig img{aspect-ratio:4/3}}
+.quote{padding:40px 0 110px}
+.qgrid{display:grid;gap:26px}
+@media (min-width:1000px){.qgrid{grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}}
+form{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:18px;min-width:0}
+@media (min-width:600px){form{padding:30px}}
+.f2{display:grid;gap:18px}
+@media (min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+.f2.sm{gap:12px;grid-template-columns:1fr 1fr}
+.field{display:grid;gap:8px;min-width:0}
+label,.legend{font-weight:600;font-size:.92rem}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],select,textarea{width:100%;font:500 1rem/1.3 var(--f-body);color:var(--chrome);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:50px}
+textarea{min-height:104px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#776f68}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oxide);box-shadow:0 0 0 3px rgba(210,72,44,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.chips legend{margin-bottom:10px;padding:0}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink);font-size:.9rem;font-weight:500;color:var(--muted);transition:all .12s}
+.chip input:checked+span{background:var(--chrome);color:var(--ink);border-color:var(--chrome)}
+.chip input:focus-visible+span{outline:2px solid var(--oxide);outline-offset:2px}
+@media (max-width:599px){.chips{display:grid;grid-template-columns:1fr 1fr}.chip span{display:flex;justify-content:center;text-align:center;width:100%;padding:6px 10px;font-size:.85rem;line-height:1.2}}
+.drop{position:relative;border:1.5px dashed #5a4f48;border-radius:12px;padding:22px;display:grid;gap:6px;justify-items:center;text-align:center;background:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--oxide);background:#1c1412}
+.drop svg{width:28px;height:28px;color:var(--oxide)}
+.drop small{color:var(--muted);font-weight:400}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.err{color:#ff9b86;font-size:.88rem;min-height:1em}
+.consent{font-size:.8rem;color:var(--muted)}
+.done{display:grid;gap:8px;padding:22px;border-radius:14px;background:var(--ink);border:1px solid var(--line)}
+.done[hidden]{display:none}
+.done b{color:var(--ok);font-size:1.05rem}
+.done p{color:var(--muted);font-size:.92rem}
+.side{display:grid;gap:10px}
+.row{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.row .k{color:var(--muted)}
+.row .v{font-size:1.12rem;font-weight:600;word-break:break-word;text-decoration:none}
+.row .s{font-size:.88rem;color:var(--muted)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.hours dt{color:var(--muted)}.hours dd{margin:0}
+.social{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:.88rem}
+.social svg{width:16px;height:16px}
+.site-foot{border-top:1px solid var(--line);padding:22px 0 calc(96px + env(safe-area-inset-bottom,0px));font-size:.84rem;color:var(--muted)}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.site-foot{padding-bottom:26px}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:8px;padding:10px var(--gut-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(13,12,11,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn-primary{flex:1}
+.mbar .btn-glass{width:48px;padding:0;flex:none}
+@media (min-width:900px){.mbar{display:none}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <a class="pill logo" href="#licht" aria-label="DD Wheels"><img src="img/logo-light.png" alt="DD Wheels" width="337" height="257"></a>
+  <nav class="pill nav" aria-label="Hauptmenü" data-en-aria="Main menu">
+    <a href="#werkstatt" data-en="Workshop">Werkstatt</a>
+    <a href="#anatomie" data-en="Anatomy">Anatomie</a>
+    <a href="#stimmen" data-en="Reviews">Stimmen</a>
+    <a href="#kontakt" data-en="Contact">Kontakt</a>
+  </nav>
+  <div class="pill lang" role="group" aria-label="Sprache / Language">
+    <button type="button" id="lang-de" aria-pressed="true">DE</button>
+    <button type="button" id="lang-en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn btn-primary" href="#angebot" data-en="Quote">Angebot</a>
+</header>
+
+<ol class="rail" id="rail" aria-hidden="true">
+  <li><a href="#licht" data-r="licht">01 <span><span class="l-de">Licht</span><span class="l-en">Light</span></span></a></li>
+  <li><a href="#werkstatt" data-r="werkstatt">02 <span><span class="l-de">Werkstatt</span><span class="l-en">Workshop</span></span></a></li>
+  <li><a href="#anatomie" data-r="anatomie">03 <span><span class="l-de">Anatomie</span><span class="l-en">Anatomy</span></span></a></li>
+  <li><a href="#angebot" data-r="angebot">04 <span><span class="l-de">Angebot</span><span class="l-en">Quote</span></span></a></li>
+</ol>
+
+<main>
+  <section class="hero" id="licht" data-ch="licht">
+    <div class="h-media"><img src="img/hero-w124.jpg" alt="Schwarzer Mercedes W124 im DD-Wheels-Design vor einer roten Halle" data-en-alt="Black Mercedes W124 in DD Wheels livery in front of a red hall" width="1464" height="823" fetchpriority="high"></div>
+    <div class="h-dim" aria-hidden="true"></div>
+    <div class="h-glow" aria-hidden="true"></div>
+    <div class="h-dof t" aria-hidden="true"></div>
+    <div class="h-dof b" aria-hidden="true"></div>
+    <div class="h-shade" aria-hidden="true"></div>
+    <div class="h-copy">
+      <span class="status" id="status" hidden><i></i><span id="status-t"></span></span>
+      <h1><span class="l-de"><span class="ln">Felgen ein</span><span class="ln">zweites Leben.</span></span><span class="l-en"><span class="ln">A second life</span><span class="ln">for wheels.</span></span></h1>
+      <p class="h-sub" data-en="Repair, CNC diamond cutting and paint in the colour of your choice. In Barmstedt.">Reparatur, CNC-Glanzdrehen und Lackierung in Wunsch- oder Originalfarbe. In Barmstedt.</p>
+      <a class="h-go" href="#werkstatt" aria-label="Zur Werkstatt" data-en-aria="To the workshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <dl class="h-spec">
+      <div><dt data-en="Workshop">Werkstatt</dt><dd>Schusterring 36, Barmstedt</dd></div>
+      <div><dt data-en="Open">Geöffnet</dt><dd data-en="Mon to Fri, 10:00 to 18:00">Mo. bis Fr., 10 bis 18 Uhr</dd></div>
+      <div><dt data-en="Since">Seit</dt><dd data-en="2017, independent">2017 selbständig</dd></div>
+      <div><dt>CNC</dt><dd data-en="Own lathe since 2018">Eigene Maschine seit 2018</dd></div>
+    </dl>
+    <div class="h-hint" aria-hidden="true"><span data-en="Move the light">Licht bewegen</span><span data-en="Scroll">Scrollen</span></div>
+  </section>
+
+  <section class="tour" id="werkstatt" data-ch="werkstatt" aria-label="Durch die Werkstatt" data-en-aria="Through the workshop">
+    <div class="tour-track" id="tour-track" style="--n:4">
+      <div class="tour-pin">
+        <div class="st">
+          <div class="st-media"><img src="img/david.jpg" alt="" width="1000" height="624" style="object-position:60% 50%"></div>
+          <div class="st-word" aria-hidden="true">Moin</div>
+        </div>
+        <div class="st">
+          <div class="st-media"><div class="wall" id="wall"><img src="img/tile-00.jpg" alt=""><img src="img/tile-01.jpg" alt=""><img src="img/tile-02.jpg" alt=""><img src="img/tile-03.jpg" alt=""><img src="img/tile-04.jpg" alt=""><img src="img/tile-05.jpg" alt=""><img src="img/tile-06.jpg" alt=""><img src="img/tile-07.jpg" alt=""><img src="img/tile-08.jpg" alt=""><img src="img/tile-09.jpg" alt=""><img src="img/tile-10.jpg" alt=""><img src="img/tile-11.jpg" alt=""></div></div>
+          <div class="st-word" aria-hidden="true">Lack</div>
+        </div>
+        <div class="st">
+          <div class="st-media">
+            <img id="bbs-src" src="img/bbs-detail.jpg" alt="" width="819" height="821">
+            <video muted playsinline preload="none" disablepictureinpicture data-src="clips/dd-wheels-a.mp4" aria-hidden="true"></video>
+          </div>
+          <div class="st-word" aria-hidden="true">Glanz</div>
+        </div>
+        <div class="st">
+          <div class="st-media">
+            <img id="rh-src" src="img/rh-detail.jpg" alt="" width="612" height="821" style="object-position:50% 40%">
+            <video muted playsinline preload="none" disablepictureinpicture data-src="clips/dd-wheels-b.mp4" aria-hidden="true"></video>
+          </div>
+          <div class="st-word" aria-hidden="true">Teile</div>
+        </div>
+
+        <div class="tour-head mono" aria-hidden="true"><span><span class="l-de">Durch die Werkstatt</span><span class="l-en">Through the workshop</span></span><span><b id="t-n">01</b> / 04</span></div>
+
+        <div class="tcards">
+          <article class="tcard on">
+            <span class="k mono" data-en="01 · The workshop">01 · Die Werkstatt</span>
+            <h3><span class="l-de">Moin, ich bin David.</span><span class="l-en">Moin, I'm David.</span><small>Barmstedt</small></h3>
+            <p data-en="Trained vehicle painter with a love for old cars, and for wheels above all. Whether a custom finish or a full restoration of old one- or multi-piece wheels back to original: (almost) nothing is impossible.">Gelernter Fahrzeuglackierer mit einer Liebe zu alten Autos und vor allem zu Felgen. Ob individuelle Gestaltung nach Kundenwunsch oder die komplette Aufbereitung alter Ein- und Mehrteiler in den Ursprungszustand: (fast) nichts ist unmöglich.</p>
+            <div class="acts"><button class="btn btn-glass" type="button" data-go="1"><span data-en="On to repair and paint">Weiter zu Reparatur und Lack</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </article>
+          <article class="tcard">
+            <span class="k mono" data-en="02 · Repair and paint">02 · Reparatur und Lack</span>
+            <h3><span class="l-de">Bordsteinschäden weg</span><span class="l-en">Kerb damage, gone</span><small data-en="Matte to high gloss">Matt bis Hochglanz</small></h3>
+            <p data-en="Kerb rash removed, the wheel rebuilt and refinished. Chemical stripping, glass-bead blasting, then paint in a custom or original colour, with or without sealing.">Bordsteinschäden entfernen, Felge aufbereiten und neu veredeln. Chemische Entlackung, Glasperlenstrahlen, dann Lack in Wunsch- oder Originalfarbe, mit oder ohne Versiegelung.</p>
+            <div class="acts"><button class="btn btn-glass back" type="button" data-go="0" aria-label="Zurück" data-en-aria="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn-glass" type="button" data-go="2"><span data-en="On to the CNC lathe">Weiter zur CNC-Maschine</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </article>
+          <article class="tcard">
+            <span class="k mono" data-en="03 · CNC diamond cutting">03 · CNC-Glanzdrehen</span>
+            <h3><span class="l-de">Eine Front wie ab Werk</span><span class="l-en">A face like new</span><small data-en="Own lathe since 2018">Eigene Maschine seit 2018</small></h3>
+            <p data-en="Diamond-cut wheels go on our own CNC lathe. The lip is polished to a high gloss, with or without sealing.">Glanzgedrehte Felgen bearbeiten wir auf der eigenen CNC-Glanzdrehmaschine. Das Bett wird auf Hochglanz poliert, mit oder ohne Versiegelung.</p>
+            <div class="acts"><button class="btn btn-glass back" type="button" data-go="1" aria-label="Zurück" data-en-aria="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn-glass" type="button" data-go="3"><span data-en="On to multi-piece wheels">Weiter zu den Mehrteilern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </article>
+          <article class="tcard">
+            <span class="k mono" data-en="04 · Multi-piece wheels">04 · Mehrteiler</span>
+            <h3><span class="l-de">Teil für Teil</span><span class="l-en">Piece by piece</span><small>BBS · OZ · RH</small></h3>
+            <p data-en="Old two- and three-piece wheels from BBS, OZ or RH, restored back to their original state.">Alte Zwei- und Dreiteiler von BBS, OZ oder RH, aufbereitet bis in den Ursprungszustand.</p>
+            <div class="acts"><button class="btn btn-glass back" type="button" data-go="2" aria-label="Zurück" data-en-aria="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><a class="btn btn-glass" href="#anatomie"><span data-en="Take one apart">Eine auseinandernehmen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+          </article>
+          <div class="tbar" id="tbar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ana" id="anatomie" data-ch="anatomie">
+    <div class="wrap ana-head">
+      <span class="mono rv" data-en="Anatomy of a two-piece wheel">Anatomie eines Zweiteilers</span>
+      <h2 class="rv"><span class="l-de">Jedes Teil <em>für sich.</em></span><span class="l-en">Every part <em>on its own.</em></span></h2>
+      <p class="rv" data-en="An RH two-piece from the workshop. Centre, lip and hardware each get their own treatment.">Ein RH-Zweiteiler aus der Werkstatt. Stern, Bett und Verschraubung bekommen jeweils ihre eigene Behandlung.</p>
+    </div>
+    <div class="ana-stage" id="ana">
+      <figure class="ana-fig" id="ana-fig" style="margin-top:0;margin-bottom:0"><img data-dup="rh-src" alt="Zweiteilige RH-Felge" data-en-alt="Two-piece RH wheel" width="612" height="821"></figure>
+      <svg class="ana-svg" id="ana-svg" aria-hidden="true"></svg>
+      <div class="lab" data-side="l" data-px="70" data-py="205" data-ly=".1" data-my=".07"><b data-en="Lip">Bett</b><span data-en="Polished to a high gloss">Hochglanzpoliert</span></div>
+      <div class="lab" data-side="r" data-px="455" data-py="232" data-ly=".18" data-my=".42"><b data-en="Hardware">Verschraubung</b><span data-en="Two-piece: piece by piece">Zweiteiler: Teil für Teil</span></div>
+      <div class="lab" data-side="r" data-px="290" data-py="418" data-ly=".5" data-my=".64"><b data-en="Centre cap">Nabendeckel</b><span>RH</span></div>
+      <div class="lab" data-side="l" data-px="150" data-py="620" data-ly=".74" data-my=".88"><b data-en="Centre">Stern</b><span data-en="Custom or original colour">Wunsch- oder Originalfarbe</span></div>
+    </div>
+    <div class="also rv">
+      <span class="mono" data-en="Also on offer">Außerdem</span>
+      <ul>
+        <li data-en="Tyre fitting incl. balancing">Reifen De-/Montage inkl. Wuchten</li>
+        <li data-en="Complete wheels">Kompletträder</li>
+        <li data-en="New tyres">Neureifen</li>
+        <li data-en="Wheels and sets, buy and sell">Felgen und Felgensätze, An- und Verkauf</li>
+      </ul>
+    </div>
+    <div class="voices" id="stimmen">
+      <span class="mono rv" data-en="What customers say (reviews in German)">Kundenstimmen</span>
+      <div class="vlist rv" id="vlist">
+        <figure class="vq"><p>„Habe meine schwarz matten Felgen mit Bordsteinschäden hingebracht und habe nun wieder super schicke Felgen in schwarz Hochglanz ohne irgendwelche Beschädigungen. […] Der Preis war auch absolut fair.“</p><figcaption><b>Julia Behnke</b></figcaption></figure>
+        <figure class="vq"><p>„Ich habe meine Felgen bei ihm abgegeben zum umlackieren von Matt schwarz und Grün zu Uni Glanzschwarz. […] Gute Arbeit, kein Stress gehabt und wenn was ist, kann man sich immer bei ihm melden. Alles super!“</p><figcaption><b>Ann-Kristin Kröger</b></figcaption></figure>
+        <figure class="vq"><p>„Habe meine 20" AMG-ALU von der Firma DD-Wheels lackieren lassen. […] Die Felgen wurden bearbeitet und kompl. in Silber lackiert. Super Arbeit, bin total begeistert. Sehr gute Arbeit und toller Service.“</p><figcaption><b>Ulrich Helms</b></figcaption></figure>
+      </div>
+      <div class="vdots" id="vdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="cta" id="angebot" data-ch="angebot">
+    <div class="wrap cta-head">
+      <span class="mono rv" data-en="Free, no-obligation quote">Kostenloses, unverbindliches Angebot</span>
+      <h2 class="rv"><span class="l-de">Ihre Felgen <em>sind dran.</em></span><span class="l-en">Your wheels <em>are next.</em></span></h2>
+      <p class="rv" data-en="Photos, size, what you'd like done. That's all it takes for a quote.">Fotos, Größe, Wunsch. Mehr braucht es nicht für ein Angebot.</p>
+    </div>
+    <div class="cta-fig"><div id="cta-img"><img src="img/c-klasse.jpg" alt="Weiße Mercedes C-Klasse auf DD-Wheels-Felgen vor der roten Halle" data-en-alt="White Mercedes C-Class on DD Wheels rims in front of the red hall" width="1200" height="675" loading="lazy"></div></div>
+  </section>
+
+  <section class="quote" id="kontakt">
+    <div class="wrap qgrid">
+      <form id="quote" novalidate>
+        <div class="f2">
+          <div class="field">
+            <label for="q-name" data-en="Name">Name</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required placeholder="Max Mustermann" data-en-ph="Jane Doe">
+          </div>
+          <div class="field">
+            <label for="q-contact" data-en="Email or phone">E-Mail oder Telefon</label>
+            <input id="q-contact" name="contact" type="text" autocomplete="email" required placeholder="name@mail.de" data-en-ph="name@mail.com">
+          </div>
+        </div>
+        <div class="f2">
+          <div class="field">
+            <label for="q-wheel"><span data-en="Wheel">Felge</span> <span class="opt" data-en="(brand / model)">(Marke / Modell)</span></label>
+            <input id="q-wheel" name="wheel" type="text" placeholder="z. B. BBS RS, OZ Futura" data-en-ph="e.g. BBS RS, OZ Futura">
+          </div>
+          <div class="f2 sm">
+            <div class="field">
+              <label for="q-size" data-en="Size">Größe</label>
+              <select id="q-size" name="size">
+                <option value="" data-en="Choose">Wählen</option>
+                <option>15″</option><option>16″</option><option>17″</option><option>18″</option><option>19″</option><option>20″</option><option>21″</option><option>22″</option>
+                <option value="other" data-en="Other">Andere</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-qty" data-en="Quantity">Anzahl</label>
+              <select id="q-qty" name="qty"><option>4</option><option>3</option><option>2</option><option>1</option></select>
+            </div>
+          </div>
+        </div>
+        <fieldset class="chips">
+          <legend class="legend" data-en="What should we do?">Was soll gemacht werden?</legend>
+          <label class="chip"><input type="checkbox" name="job" value="repair"><span data-en="Kerb damage repair">Bordsteinschaden</span></label>
+          <label class="chip"><input type="checkbox" name="job" value="cnc"><span data-en="CNC diamond cut">CNC-Glanzdrehen</span></label>
+          <label class="chip"><input type="checkbox" name="job" value="paint"><span data-en="Paint / colour change">Lackieren / Farbwechsel</span></label>
+          <label class="chip"><input type="checkbox" name="job" value="polish"><span data-en="High-gloss polish">Hochglanzpolieren</span></label>
+          <label class="chip"><input type="checkbox" name="job" value="multi"><span data-en="2/3-piece restoration">2-/3-Teiler aufbereiten</span></label>
+          <label class="chip"><input type="checkbox" name="job" value="tyres"><span data-en="Tyres / balancing">Reifen / Wuchten</span></label>
+        </fieldset>
+        <div class="field">
+          <span class="legend" data-en="Photos of your wheels">Fotos der Felgen</span>
+          <label class="drop" id="drop" for="q-photos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <b data-en="Tap to add photos">Fotos hinzufügen</b>
+            <small data-en="Front, damage close-ups, the size marking on the back">Front, Schäden in Nahaufnahme, Größenangabe auf der Rückseite</small>
+            <input id="q-photos" name="photos" type="file" accept="image/*" multiple>
+          </label>
+          <div class="thumbs" id="thumbs" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label for="q-msg"><span data-en="Message">Nachricht</span> <span class="opt" data-en="(optional)">(optional)</span></label>
+          <textarea id="q-msg" name="msg" placeholder="z. B. Farbe, Wunschtermin, Fahrzeug" data-en-ph="e.g. colour, preferred date, car"></textarea>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-primary" type="submit" data-en="Request free quote">Kostenloses Angebot anfordern</button>
+        <p class="consent" data-en="Your details are only used to answer your request.">Ihre Angaben werden nur zur Beantwortung Ihrer Anfrage verwendet.</p>
+        <div class="done" id="done" hidden>
+          <b data-en="Thanks, request ready">Danke, Anfrage erfasst</b>
+          <p data-en="This is a design preview. On the live site, your request and photos go straight to DD Wheels.">Dies ist eine Design-Vorschau. Auf der fertigen Seite gehen Anfrage und Fotos direkt an DD Wheels.</p>
+        </div>
+      </form>
+
+      <div class="side">
+        <div class="row">
+          <span class="k mono" data-en="Phone">Telefon</span>
+          <a class="v" href="tel:+4917681246129">+49 176 812 461 29</a>
+          <span class="s" data-en="Mon to Fri, 12:00 to 13:00 and 17:00 to 18:00">Mo. bis Fr., 12 bis 13 Uhr und 17 bis 18 Uhr</span>
+        </div>
+        <div class="row">
+          <span class="k mono" data-en="Email">E-Mail</span>
+          <a class="v" href="mailto:info@dd-wheels.de">info@dd-wheels.de</a>
+        </div>
+        <div class="row">
+          <span class="k mono" data-en="Workshop">Werkstatt</span>
+          <span class="v">Schusterring 36, 25335 Barmstedt</span>
+          <dl class="hours">
+            <dt data-en="Mon to Fri">Mo. bis Fr.</dt><dd>10:00–18:00</dd>
+            <dt data-en="Sat, Sun">Sa., So.</dt><dd data-en="Closed">Geschlossen</dd>
+          </dl>
+          <a class="s" href="https://www.google.com/maps/search/?api=1&amp;query=Schusterring%2036%20Barmstedt" target="_blank" rel="noopener" data-en="Open in Maps">In Maps öffnen</a>
+        </div>
+        <div class="row">
+          <span class="k mono" data-en="Follow the builds">Folgen</span>
+          <div class="social">
+            <a href="https://www.instagram.com/dd_wheels_official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+            <a href="https://www.tiktok.com/@dd_wheels_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 5 5"/></svg>TikTok</a>
+            <a href="https://www.facebook.com/ddwheelselmshorn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 DD-Wheels · Barmstedt</span>
+    <a href="https://www.dd-wheels.net/impressum" target="_blank" rel="noopener">Impressum</a>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-glass" href="tel:+4917681246129" aria-label="Anrufen" data-en-aria="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  <a class="btn btn-primary" href="#angebot" data-en="Send photos, get a quote">Fotos senden, Angebot erhalten</a>
+</div>
+
+<script>
+(function(){
+  var D=document,H=D.documentElement,W=window;
+  H.classList.add('js');
+  var RM=!!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function $(s){return D.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(D.querySelectorAll(s))}
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function sm(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+  function isEN(){return H.lang==='en'}
+
+  $$('[data-dup]').forEach(function(el){var o=D.getElementById(el.getAttribute('data-dup'));if(o)el.src=o.getAttribute('src')});
+  (function(){var w=$('#wall'),k=Array.prototype.slice.call(w.children);for(var r=0;r<3;r++)k.forEach(function(im,i){w.appendChild(k[(i+5*(r+1))%k.length].cloneNode())})})();
+
+  /* language */
+  var KEY='ddw-lang';
+  var tx=$$('[data-en]');tx.forEach(function(el){el.setAttribute('data-de',el.textContent)});
+  var ph=$$('[data-en-ph]');ph.forEach(function(el){el.setAttribute('data-de-ph',el.getAttribute('placeholder'))});
+  var al=$$('[data-en-alt]');al.forEach(function(el){el.setAttribute('data-de-alt',el.getAttribute('alt'))});
+  var ar=$$('[data-en-aria]');ar.forEach(function(el){el.setAttribute('data-de-aria',el.getAttribute('aria-label'))});
+  var hooks=[];
+  function setLang(l){
+    var en=l==='en';H.lang=en?'en':'de';
+    tx.forEach(function(el){el.textContent=el.getAttribute(en?'data-en':'data-de')});
+    ph.forEach(function(el){el.setAttribute('placeholder',el.getAttribute(en?'data-en-ph':'data-de-ph'))});
+    al.forEach(function(el){el.setAttribute('alt',el.getAttribute(en?'data-en-alt':'data-de-alt'))});
+    ar.forEach(function(el){el.setAttribute('aria-label',el.getAttribute(en?'data-en-aria':'data-de-aria'))});
+    $('#lang-de').setAttribute('aria-pressed',String(!en));$('#lang-en').setAttribute('aria-pressed',String(en));
+    try{localStorage.setItem(KEY,l)}catch(e){}
+    hooks.forEach(function(f){f()});
+  }
+  $('#lang-de').addEventListener('click',function(){setLang('de')});
+  $('#lang-en').addEventListener('click',function(){setLang('en')});
+  if(!H.lang)H.lang='de';
+
+  /* open now? Europe/Berlin, holidays not included */
+  function berlin(){
+    try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
+      p.forEach(function(x){o[x.type]=x.value});return{d:{Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7}[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}catch(e){return null}
+  }
+  function status(){
+    var n=berlin(),el=$('#status'),t=$('#status-t');if(!n){el.hidden=true;return}
+    var en=isEN(),wd=n.d<=5,open=wd&&n.m>=600&&n.m<1080,s;
+    if(open)s=en?'Open now · until 18:00':'Jetzt geöffnet · bis 18 Uhr';
+    else if(wd&&n.m<600)s=en?'Opens today at 10:00':'Öffnet heute um 10 Uhr';
+    else if(n.d>=5)s=en?'Opens Monday at 10:00':'Öffnet Montag um 10 Uhr';
+    else s=en?'Opens tomorrow at 10:00':'Öffnet morgen um 10 Uhr';
+    el.classList.toggle('open',open);t.textContent=s;el.hidden=false;
+  }
+  status();setInterval(status,60000);hooks.push(status);
+
+  /* 1 the lamp */
+  var hero=$('#licht'),IW=1464,IH=823,heroVis=true,tourVis=false;
+  var KP=[[650,515],[1030,430],[1185,505],[420,440]]; // front wheel, decal, rear wheel, headlight
+  var lamp={x:0,y:0,tx:0,ty:0,user:-1e9,init:false},hr={};
+  function heroSize(){var r=hero.getBoundingClientRect();hr.w=r.width;hr.h=r.height;hr.s=Math.max(hr.w/IW,hr.h/IH);hr.ox=(hr.w-IW*hr.s)*(hr.w<700?.42:.5);hr.oy=(hr.h-IH*hr.s)*.5;
+    hero.style.setProperty('--r',clamp(Math.min(hr.w,hr.h)*.36,150,340).toFixed(0)+'px')}
+  function visibleKP(){var o=[];for(var i=0;i<KP.length;i++){var x=hr.ox+KP[i][0]*hr.s,y=hr.oy+KP[i][1]*hr.s;if(x>40&&x<hr.w-40)o.push([x,y])}return o.length?o:[[hr.w*.5,hr.h*.62]]}
+  heroSize();
+  function idleTarget(t){
+    var pts=visibleKP();if(pts.length===1)return[pts[0][0]+Math.sin(t*.7)*40,pts[0][1]+Math.cos(t*.9)*24];
+    var f=t/3.4,i=Math.floor(f)%pts.length,j=(i+1)%pts.length,u=sm((f%1-.35)/.65);
+    return[pts[i][0]+(pts[j][0]-pts[i][0])*u+Math.sin(t*1.3)*10,pts[i][1]+(pts[j][1]-pts[i][1])*u+Math.cos(t*1.1)*8];
+  }
+  function point(cx,cy){var r=hero.getBoundingClientRect();lamp.tx=cx-r.left;lamp.ty=cy-r.top;lamp.user=performance.now()}
+  hero.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')point(e.clientX,e.clientY)});
+  hero.addEventListener('touchstart',function(e){var t=e.touches[0];point(t.clientX,t.clientY)},{passive:true});
+  hero.addEventListener('touchmove',function(e){var t=e.touches[0];point(t.clientX,t.clientY)},{passive:true});
+  function lampFrame(now){
+    if(!heroVis)return;
+    if(RM){var p=visibleKP()[0];lamp.x=p[0];lamp.y=p[1]}
+    else{
+      if(now-lamp.user>2600){var it=idleTarget(now/1000);lamp.tx=it[0];lamp.ty=it[1]}
+      if(!lamp.init){lamp.x=lamp.tx;lamp.y=lamp.ty;lamp.init=true}
+      lamp.x+=(lamp.tx-lamp.x)*.09;lamp.y+=(lamp.ty-lamp.y)*.09;
+    }
+    hero.style.setProperty('--x',lamp.x.toFixed(1)+'px');hero.style.setProperty('--y',lamp.y.toFixed(1)+'px');
+  }
+
+  /* 2 the workshop tour */
+  var track=$('#tour-track'),sts=$$('#tour-track .st'),cards=$$('.tcard'),bars=$$('#tbar i'),tn=$('#t-n'),N=sts.length,cur=0;
+  var words=sts.map(function(s){return s.querySelector('.st-word')}),media=sts.map(function(s){return s.querySelector('.st-media')});
+  var vids=sts.map(function(s){var v=s.querySelector('video');if(v){v._t=0;v._ok=false}return v});
+  var wall=$('#wall');
+  function goStation(i){
+    var top=track.getBoundingClientRect().top+W.pageYOffset,span=Math.max(1,track.offsetHeight-innerHeight);
+    W.scrollTo({top:Math.round(top+span*(i+.04)/N),behavior:RM?'auto':'smooth'});
+  }
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){goStation(+b.getAttribute('data-go'))})});
+  // clips load only when the tour is near; a missing or broken file keeps the photo
+  if(!RM&&'IntersectionObserver' in W){
+    var vio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;vio.disconnect();
+      vids.forEach(function(v,i){if(!v)return;
+        var giveUp=setTimeout(function(){if(!v._ok){v.removeAttribute('src');try{v.load()}catch(x){}}},12000);
+        function ready(){if(v._ok||v.readyState<2||!isFinite(v.duration)||v.duration<=0)return;clearTimeout(giveUp);v.pause();v._ok=true;sts[i].classList.add('ok')}
+        v.addEventListener('loadedmetadata',function(){var pr=v.play();if(pr&&pr.then)pr.then(function(){v.pause()}).catch(function(){try{v.currentTime=.001}catch(x){}})});
+        v.addEventListener('loadeddata',ready);v.addEventListener('canplay',ready);v.addEventListener('seeked',ready);
+        v.addEventListener('error',function(){clearTimeout(giveUp);v._ok=false;sts[i].classList.remove('ok')});
+        v.preload='auto';v.src=v.getAttribute('data-src');try{v.load()}catch(x){}
+      });
+    },{rootMargin:'150% 0px'});
+    vio.observe(track);
+  }
+  function tourFrame(vh){
+    var r=track.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;
+    var p=clamp(-r.top/Math.max(1,r.height-vh),0,1),P=p*N*.9999;
+    sts.forEach(function(s,i){
+      var u=P-i,rev=i===0?1:sm((u+.24)/.24),gone=(i>0&&rev<=0)||(i<N-1&&u>=1.02);
+      s.style.visibility=gone?'hidden':'visible';
+      if(gone)return;
+      // the next room opens like the lamp in the hero: an iris from the centre
+      s.style.clipPath=s.style.webkitClipPath=rev>=1?'none':'circle('+(rev*76).toFixed(2)+'% at 50% 52%)';
+      words[i].style.transform='translate3d('+(38-78*clamp((u+.2)/1.25,0,1)).toFixed(2)+'vw,0,0)';
+      if(RM){media[i].style.transform='none';return}
+      var v=vids[i],enter=u<0?1.12-.12*sm((u+.24)/.24):1,exit=(i<N-1&&u>.76)?.3*sm((u-.76)/.24):0,own,rot=0;
+      if(v&&v._ok){
+        own=1.02;var tgt=clamp(u/.92,0,1)*Math.max(0,v.duration-.05);v._t+=(tgt-v._t)*.22;
+        if(!v.seeking&&Math.abs(v.currentTime-v._t)>.03)v.currentTime=v._t;
+      }else if(v){own=1+.08*clamp(u,0,1);if(i===2)rot=(clamp(u,0,1)-.5)*5}
+      else own=1+.06*clamp(u,0,1);
+      media[i].style.transform='scale('+(enter*own+exit).toFixed(4)+')'+(rot?' rotate('+rot.toFixed(2)+'deg)':'');
+      if(i===1)wall.style.transform='perspective(1200px) rotateX(46deg) rotateZ(-14deg) translate3d(0,'+(6-14*clamp(u,-.2,1)).toFixed(2)+'%,0)';
+    });
+    var idx=clamp(Math.floor(P+.12),0,N-1);
+    if(idx!==cur){cards[cur].classList.remove('on');cards[idx].classList.add('on');cur=idx;tn.textContent='0'+(idx+1)}
+    bars.forEach(function(b,i){b.style.width=(clamp(P-i,0,1)*100).toFixed(1)+'%'});
+  }
+
+  /* 3 the annotated wheel */
+  var ana=$('#ana'),fig=$('#ana-fig'),svg=$('#ana-svg'),labs=$$('#ana .lab');
+  function layoutAna(){
+    var sr=ana.getBoundingClientRect(),fr=fig.getBoundingClientRect(),fx=fr.left-sr.left,fy=fr.top-sr.top,fw=fr.width,fh=fr.height;
+    var outside=sr.width>=fw+2*240,html='';
+    labs.forEach(function(l,k){
+      var pxf=(+l.getAttribute('data-px'))/612,pyf=(+l.getAttribute('data-py'))/821,px=fx+pxf*fw,py=fy+pyf*fh;
+      var left=outside?l.getAttribute('data-side')==='l':pxf>=.5;
+      var ly=fy+(+l.getAttribute(outside?'data-ly':'data-my'))*fh;
+      l.classList.toggle('in',!outside);l.classList.toggle('l',left);
+      var lw=l.offsetWidth,lh=l.offsetHeight,lx,ax,top;
+      if(outside){lx=left?fx-28-lw:fx+fw+28;ax=left?fx-16:fx+fw+16;top=ly-14}
+      else{lx=left?fx+10:fx+fw-10-lw;ax=left?lx+lw:lx;top=ly-lh/2}
+      l.style.left=lx.toFixed(1)+'px';l.style.top=top.toFixed(1)+'px';l.style.transitionDelay=(.45+k*.32).toFixed(2)+'s';
+      var mx=(ax+px)/2;
+      html+='<path pathLength="1" style="transition-delay:'+(.25+k*.32).toFixed(2)+'s" d="M'+ax.toFixed(1)+' '+ly.toFixed(1)+' C'+mx.toFixed(1)+' '+ly.toFixed(1)+' '+mx.toFixed(1)+' '+py.toFixed(1)+' '+px.toFixed(1)+' '+py.toFixed(1)+'"/>'
+          +'<circle r="3.5" cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" style="transition-delay:'+(.9+k*.32).toFixed(2)+'s"/>';
+    });
+    svg.innerHTML=html;
+  }
+  layoutAna();hooks.push(layoutAna);
+
+  /* review dots on phone */
+  var vl=$('#vlist'),vd=$$('#vdots i');
+  vl.addEventListener('scroll',function(){var c=vl.children,best=0,bd=1e9,mid=vl.scrollLeft+vl.clientWidth/2;
+    for(var i=0;i<c.length;i++){var d=Math.abs(c[i].offsetLeft+c[i].offsetWidth/2-mid);if(d<bd){bd=d;best=i}}
+    vd.forEach(function(d,i){d.classList.toggle('on',i===best)})},{passive:true});
+
+  /* reveals */
+  var rvs=$$('.rv');
+  if('IntersectionObserver' in W&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    rvs.forEach(function(el){io.observe(el)});
+    var aio=new IntersectionObserver(function(es){if(es[0].isIntersecting){layoutAna();ana.classList.add('go');aio.disconnect()}},{threshold:.3});
+    aio.observe(ana);
+  }else{rvs.forEach(function(el){el.classList.add('in')});ana.classList.add('go')}
+
+  /* per-frame: lamp, tour, chapter rail, finished car, mobile bar */
+  var rail=$$('#rail a'),chs=$$('[data-ch]'),ctaImg=$('#cta-img'),mbar=$('#mbar'),form=$('#quote');
+  function frame(now){
+    var vh=innerHeight,y=W.pageYOffset;
+    lampFrame(now);
+    tourFrame(vh);
+    var on='licht';chs.forEach(function(c){if(c.getBoundingClientRect().top<vh*.45)on=c.getAttribute('data-ch')});
+    rail.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===on)});
+    if(!RM){var cr=ctaImg.getBoundingClientRect(),k=clamp((vh-cr.top)/(vh*.85),0,1);ctaImg.style.transform='scale('+(.86+.14*sm(k)).toFixed(4)+')'}
+    var fr=form.getBoundingClientRect();
+    mbar.classList.toggle('show',y>vh*.7&&!tourVis&&!(fr.top<vh&&fr.bottom>0));
+  }
+  var ticking=false;
+  function loop(now){frame(now);if(!RM&&(heroVis||tourVis))requestAnimationFrame(loop);else ticking=false}
+  function kick(){if(!ticking){ticking=true;requestAnimationFrame(loop)}}
+  W.addEventListener('scroll',kick,{passive:true});
+  W.addEventListener('resize',function(){heroSize();layoutAna();kick()});
+  if('IntersectionObserver' in W){
+    new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;kick()}).observe(hero);
+    new IntersectionObserver(function(es){tourVis=es[0].isIntersecting;kick()}).observe(track);
+  }
+  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(layoutAna);
+  kick();
+
+  /* quote form */
+  var inp=$('#q-photos'),thumbs=$('#thumbs'),drop=$('#drop');
+  function show(files){thumbs.innerHTML='';Array.prototype.slice.call(files,0,12).forEach(function(f){if(!/^image\//.test(f.type))return;var i=D.createElement('img');i.alt=f.name;i.src=URL.createObjectURL(f);thumbs.appendChild(i)})}
+  inp.addEventListener('change',function(){show(inp.files)});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length){try{inp.files=e.dataTransfer.files}catch(x){}show(e.dataTransfer.files)}});
+  var err=$('#err'),done=$('#done');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var en=isEN(),n=$('#q-name').value.trim(),c=$('#q-contact').value.trim();
+    if(!n||!c){err.textContent=en?'Please add your name and an email or phone number so we can reply.':'Bitte Name und E-Mail oder Telefonnummer angeben, damit wir antworten können.';(n?$('#q-contact'):$('#q-name')).focus();return}
+    err.textContent='';done.hidden=false;done.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved==='en')setLang('en');
+})();
+</script>
+
+</body>
+</html>
